@@ -22,3 +22,17 @@ export const registerSchema = z.object({
 })
 
 export type RegisterInput = z.infer<typeof registerSchema>;
+
+export const loginSchema = z.object({
+  email: z
+    .string()
+    .trim()
+    .email("Please enter a valid email")
+    .transform((email) => email.toLowerCase()),
+
+  password: z
+    .string()
+    .min(1, "Password is required"),
+});
+
+export type LoginInput = z.infer<typeof loginSchema>;

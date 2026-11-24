@@ -1,6 +1,7 @@
 import express from 'express'
 import cookieParser from 'cookie-parser'
 import cors from 'cors'
+import authRoutes from '../src/routes/auth.routes'
 
 
 const app = express()
@@ -18,5 +19,9 @@ app.use(
 app.get('/',(req,res)=>{
     res.send('Hellow server')
 })
+
+//auth routes
+app.use("/api/auth", authRoutes);
+
 
 export default app;

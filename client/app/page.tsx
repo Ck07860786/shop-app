@@ -1,7 +1,9 @@
-import Image from "next/image";
+import Hero from "@/components/shared/sections/Hero";
 
 export default function Home() {
   return (
-   <h1>Shop- App</h1>
+    <main>
+      <Hero />
+    </main>
   );
 }

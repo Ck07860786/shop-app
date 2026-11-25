@@ -1,0 +1,54 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { ShoppingBag, User, Menu } from "lucide-react";
+
+export default function Header() {
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white">
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+       
+        <Link href="/" className="flex items-center gap-2">
+          <ShoppingBag className="h-6 w-6 text-slate-800" />
+          <span className="text-xl font-bold tracking-tight text-slate-900">
+            ShopFlow
+          </span>
+        </Link>
+
+        
+        <div className="hidden items-center gap-1 md:flex">
+
+            <Link href="/features" className="text-slate-600 hover:text-slate-900">Features</Link>
+         
+        
+            <Link href="/solutions" className="text-slate-600 hover:text-slate-900">Solutions</Link>
+         
+
+            <Link href="/pricing" className="text-slate-600 hover:text-slate-900">Pricing</Link>
+        
+
+            <Link href="/docs" className="text-slate-600 hover:text-slate-900">Documentation</Link>
+         
+
+            <Link href="/company" className="text-slate-600 hover:text-slate-900">Company</Link>
+         
+        </div>
+
+        
+        <div className="flex items-center gap-3">
+
+            <Link href="/signin"  className="hidden text-slate-600 hover:text-slate-900 sm:inline-flex">Sign In</Link>
+        
+          
+            <Link href="/signup" className="bg-teal-600 hover:bg-teal-700 text-white rounded-lg">Start Free Trial</Link>
+        
+        
+
+          
+          <Button variant="ghost" size="icon" className="md:hidden">
+            <Menu className="h-5 w-5" />
+          </Button>
+        </div>
+      </nav>
+    </header>
+  );
+}

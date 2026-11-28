@@ -13,3 +13,10 @@ export interface AuthResponse {
         user:AuthUser,
     };
 }
+
+export interface MeResponse{
+    success:boolean,
+    data:{
+        user:AuthUser
+    };
+}

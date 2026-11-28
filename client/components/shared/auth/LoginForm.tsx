@@ -11,10 +11,14 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
+import { useAuth } from "@/app/hooks/useAuth";
 
 type LoginValues = z.infer <typeof loginSchema>
 
+
+
 export default function LoginForm() {
+    const {refreshUser} = useAuth() 
     const router = useRouter();
     const [serverError, setServerError] = useState("")
 
@@ -29,6 +33,7 @@ const onSubmit = async (values:LoginValues)=>{
     try {
         setServerError('')
         await loginUser(values);
+        await refreshUser()
         router.replace('/dashboard')
     } catch (error:unknown) {
         setServerError(

@@ -12,23 +12,50 @@ datasource db {
   provider = "postgresql"
 }
 
-
 enum Role {
   ADMIN
   MANAGER
   STAFF
 }
 
+model User {
+  id              Int             @id @default(autoincrement())
+  name            String
+  email           String          @unique
+  password        String
+  role            Role            @default(ADMIN)
+  cashbookEntries CashbookEntry[]
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+}
 
-model User{
-  id    Int     @id @default(autoincrement())
-  name  String
-  email String @unique
-  password String 
-  role Role @default(ADMIN)
+enum CashbookType {
+  CREDIT
+  DEBIT
+}
+
+enum PaymentMode {
+  CASH
+  BANK
+  UPI
+  CARD
+}
+
+model CashbookEntry {
+  id              Int          @id @default(autoincrement())
+  type            CashbookType
+  amount          Decimal      @db.Decimal(12, 2)
+  category        String
+  paymentMode     PaymentMode  @default(CASH)
+  description     String
+  transactionDate DateTime     @default(now())
+
+  createdById Int
+  createdBy   User @relation(fields: [createdById], references: [id])
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@index([createdById, transactionDate])
+  @@index([createdById, type, transactionDate])
 }
-
-

@@ -51,7 +51,8 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  User: 'User'
+  User: 'User',
+  CashbookEntry: 'CashbookEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -81,6 +82,22 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const CashbookEntryScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  amount: 'amount',
+  category: 'category',
+  paymentMode: 'paymentMode',
+  description: 'description',
+  transactionDate: 'transactionDate',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CashbookEntryScalarFieldEnum = (typeof CashbookEntryScalarFieldEnum)[keyof typeof CashbookEntryScalarFieldEnum]
 
 
 export const SortOrder = {

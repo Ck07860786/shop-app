@@ -16,3 +16,21 @@ export const Role = {
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const CashbookType = {
+  CREDIT: 'CREDIT',
+  DEBIT: 'DEBIT'
+} as const
+
+export type CashbookType = (typeof CashbookType)[keyof typeof CashbookType]
+
+
+export const PaymentMode = {
+  CASH: 'CASH',
+  BANK: 'BANK',
+  UPI: 'UPI',
+  CARD: 'CARD'
+} as const
+
+export type PaymentMode = (typeof PaymentMode)[keyof typeof PaymentMode]

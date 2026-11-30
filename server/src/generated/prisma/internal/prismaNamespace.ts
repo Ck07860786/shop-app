@@ -397,7 +397,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
-  User: 'User'
+  User: 'User',
+  CashbookEntry: 'CashbookEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -413,7 +414,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user"
+    modelProps: "user" | "cashbookEntry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -491,6 +492,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CashbookEntry: {
+      payload: Prisma.$CashbookEntryPayload<ExtArgs>
+      fields: Prisma.CashbookEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CashbookEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashbookEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CashbookEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashbookEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.CashbookEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashbookEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CashbookEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashbookEntryPayload>
+        }
+        findMany: {
+          args: Prisma.CashbookEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashbookEntryPayload>[]
+        }
+        create: {
+          args: Prisma.CashbookEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashbookEntryPayload>
+        }
+        createMany: {
+          args: Prisma.CashbookEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CashbookEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashbookEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.CashbookEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashbookEntryPayload>
+        }
+        update: {
+          args: Prisma.CashbookEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashbookEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.CashbookEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CashbookEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CashbookEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashbookEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.CashbookEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashbookEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.CashbookEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCashbookEntry>
+        }
+        groupBy: {
+          args: Prisma.CashbookEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CashbookEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CashbookEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CashbookEntryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -541,6 +616,22 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const CashbookEntryScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  amount: 'amount',
+  category: 'category',
+  paymentMode: 'paymentMode',
+  description: 'description',
+  transactionDate: 'transactionDate',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CashbookEntryScalarFieldEnum = (typeof CashbookEntryScalarFieldEnum)[keyof typeof CashbookEntryScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -618,6 +709,48 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CashbookType'
+ */
+export type EnumCashbookTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CashbookType'>
+    
+
+
+/**
+ * Reference to a field of type 'CashbookType[]'
+ */
+export type ListEnumCashbookTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CashbookType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PaymentMode'
+ */
+export type EnumPaymentModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMode'>
+    
+
+
+/**
+ * Reference to a field of type 'PaymentMode[]'
+ */
+export type ListEnumPaymentModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMode[]'>
     
 
 
@@ -786,6 +919,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  cashbookEntry?: Prisma.CashbookEntryOmit
 }
 
 /* Types for Logging */

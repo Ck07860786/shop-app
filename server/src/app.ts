@@ -2,6 +2,7 @@ import express from 'express'
 import cookieParser from 'cookie-parser'
 import cors from 'cors'
 import authRoutes from '../src/routes/auth.routes'
+import cashbookRoutes from "./routes/cashbook.routes";
 
 
 const app = express()
@@ -22,6 +23,9 @@ app.get('/',(req,res)=>{
 
 //auth routes
 app.use("/api/auth", authRoutes);
+
+//cashbook routes
+app.use("/api/cashbook", cashbookRoutes)
 
 
 export default app;

@@ -37,8 +37,8 @@ const storeNavItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "Inventory", url: "/dashboard/inventory", icon: Package },
   { title: "Sales", url: "/dashboard/sales", icon: ShoppingCart },
-  { title: "Cashbook", url: "/dashboard/Cashbook", icon: ArrowLeftRight },
-  {title: "Reports", url:"/dashboard/Reports", icon: FileBarChart},
+  { title: "Cashbook", url: "/dashboard/cashbook", icon: ArrowLeftRight },
+  {title: "Reports", url:"/dashboard/reports", icon: FileBarChart},
 ];
 
 const accountNavItems = [

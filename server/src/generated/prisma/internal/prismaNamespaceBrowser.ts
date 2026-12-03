@@ -52,7 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  CashbookEntry: 'CashbookEntry'
+  CashbookEntry: 'CashbookEntry',
+  Product: 'Product'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -100,6 +101,25 @@ export const CashbookEntryScalarFieldEnum = {
 export type CashbookEntryScalarFieldEnum = (typeof CashbookEntryScalarFieldEnum)[keyof typeof CashbookEntryScalarFieldEnum]
 
 
+export const ProductScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  sku: 'sku',
+  description: 'description',
+  category: 'category',
+  purchasePrice: 'purchasePrice',
+  sellingPrice: 'sellingPrice',
+  quantity: 'quantity',
+  lowStockThreshold: 'lowStockThreshold',
+  unit: 'unit',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -114,4 +134,12 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

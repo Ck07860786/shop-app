@@ -25,6 +25,7 @@ model User {
   password        String
   role            Role            @default(ADMIN)
   cashbookEntries CashbookEntry[]
+  products        Product[]
   createdAt       DateTime        @default(now())
   updatedAt       DateTime        @updatedAt
 }
@@ -58,4 +59,31 @@ model CashbookEntry {
 
   @@index([createdById, transactionDate])
   @@index([createdById, type, transactionDate])
+}
+
+model Product {
+  id Int @id @default(autoincrement())
+
+  name        String
+  sku         String?
+  description String?
+  category    String?
+
+  purchasePrice Decimal @db.Decimal(10, 2)
+  sellingPrice  Decimal @db.Decimal(10, 2)
+
+  quantity          Int @default(0)
+  lowStockThreshold Int @default(5)
+
+  unit String @default("pcs")
+
+  createdById Int
+  createdBy   User @relation(fields: [createdById], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([createdById, sku])
+  @@index([createdById])
+  @@index([createdById, name])
 }

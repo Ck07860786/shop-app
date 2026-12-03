@@ -51,3 +51,8 @@ export type User = Prisma.UserModel
  * 
  */
 export type CashbookEntry = Prisma.CashbookEntryModel
+/**
+ * Model Product
+ * 
+ */
+export type Product = Prisma.ProductModel

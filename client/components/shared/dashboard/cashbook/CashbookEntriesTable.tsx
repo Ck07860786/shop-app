@@ -9,6 +9,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import { TableRowsSkeleton } from "@/components/shared/dashboard/DashboardSkeletons";
 import { Button } from "@/components/ui/button";
 
 import {
@@ -33,6 +34,7 @@ export interface CashbookEntry {
 
 interface CashbookEntriesTableProps {
   entries: CashbookEntry[];
+  loading?: boolean;
   onEdit: (id: number) => void;
   onDelete: (id: number) => void;
 }
@@ -67,6 +69,7 @@ const formatTime = (date: string) => {
 
 export const CashbookEntriesTable = ({
   entries,
+  loading = false,
   onEdit,
   onDelete,
 }: CashbookEntriesTableProps) => {
@@ -103,7 +106,9 @@ export const CashbookEntriesTable = ({
             </TableHeader>
           
             <TableBody>
-              {entries.length > 0 ? (
+              {loading ? (
+                <TableRowsSkeleton columns={7} rows={5} />
+              ) : entries.length > 0 ? (
                 entries.map((entry) => {
                   const isCredit = entry.type === "CREDIT";
 

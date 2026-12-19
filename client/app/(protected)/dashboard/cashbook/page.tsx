@@ -18,7 +18,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import CashbookEntryDialog from "@/components/shared/dashboard/cashbook/CashbookEntryDialog";
 import type { CashbookFormValues } from "@/app/schemas/cashbook.schema";
 
-const page = () => {
+const CashbookPage = () => {
   const [entries, setEntries] = useState<CashbookEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -31,7 +31,6 @@ const page = () => {
 
   const fetchEntries = useCallback(async () => {
     try {
-      setLoading(true);
       setError("");
 
       const response = await getEntries();
@@ -46,8 +45,32 @@ const page = () => {
   }, []);
 
   useEffect(() => {
-    void fetchEntries();
-  }, [fetchEntries]);
+    let active = true;
+
+    getEntries()
+      .then((response) => {
+        if (active) {
+          setEntries(response.data.entries);
+          setError("");
+        }
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setError(
+            error instanceof Error ? error.message : "Failed to fetch entries",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   //total credit
 
@@ -161,9 +184,16 @@ const page = () => {
         <h1>My Cashbook</h1>
       </div>
 
+      {error && (
+        <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+          {error}
+        </div>
+      )}
+
       <div className=" mt-4">
         <Cashbook
           stats={stats}
+          loading={loading}
           onAddCredit={handleAddCredit}
           onAddDebit={handleAddDebit}
         />
@@ -171,6 +201,7 @@ const page = () => {
       <div className=" mt-4">
         <CashbookEntriesTable
           entries={entries}
+          loading={loading}
           onEdit={handleEdit}
           onDelete={handleDelete}
         />
@@ -188,4 +219,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default CashbookPage;

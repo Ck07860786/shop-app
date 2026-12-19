@@ -56,3 +56,13 @@ export type CashbookEntry = Prisma.CashbookEntryModel
  * 
  */
 export type Product = Prisma.ProductModel
+/**
+ * Model Sale
+ * 
+ */
+export type Sale = Prisma.SaleModel
+/**
+ * Model SaleItem
+ * 
+ */
+export type SaleItem = Prisma.SaleItemModel

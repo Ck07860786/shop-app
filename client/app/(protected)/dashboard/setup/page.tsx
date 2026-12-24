@@ -2,10 +2,11 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { LogOut, Store } from "lucide-react";
+import { LogOut } from "lucide-react";
 
 import { useAuth } from "@/app/hooks/useAuth";
 import BusinessDetailsForm from "@/components/shared/business/BusinessDetailsForm";
+import { BrandLogo } from "@/components/shared/layout/BrandLogo";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -39,9 +40,7 @@ export default function BusinessSetupPage() {
       <div className="w-full max-w-xl space-y-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex size-11 items-center justify-center rounded-xl bg-teal-600 text-white">
-              <Store className="size-5" />
-            </div>
+            <BrandLogo variant="icon" className="size-11 rounded-xl" />
             <div>
               <h1 className="text-xl font-bold tracking-tight text-slate-900">
                 Complete your business profile

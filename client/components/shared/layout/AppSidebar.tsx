@@ -9,11 +9,11 @@ import {
   LogOut,
   Package,
   Settings,
-  ShoppingBag,
   ShoppingCart,
   UserRound,
   ArrowLeftRight,
 } from "lucide-react";
+import { BrandLogo } from "@/components/shared/layout/BrandLogo";
 
 import {
   Sidebar,
@@ -54,18 +54,16 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <SidebarMenuButton
               size="lg"
-              tooltip="ShopFlow"
+              tooltip={user?.business?.businessName || "CompleteLedger"}
               render={<Link href="/dashboard" />}
             >
-              <div className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg bg-teal-600 text-white">
-                <ShoppingBag className="size-4" />
-              </div>
+              <BrandLogo variant="icon" />
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-semibold">
-                  {user?.business?.businessName || "ShopFlow"}
+                  {user?.business?.businessName || "CompleteLedger"}
                 </span>
                 <span className="truncate text-xs text-muted-foreground">
-                  {user?.business ? "ShopFlow" : "Inventory & Sales"}
+                  {user?.business ? "CompleteLedger" : "Inventory & Sales"}
                 </span>
               </div>
             </SidebarMenuButton>

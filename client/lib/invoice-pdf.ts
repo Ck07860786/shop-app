@@ -62,7 +62,7 @@ export function buildInvoicePdf(sale: Sale, business?: Business | null) {
   const pageHeight = doc.internal.pageSize.getHeight();
   const margin = 14;
   const contentWidth = pageWidth - margin * 2;
-  const businessName = business?.businessName || "ShopFlow";
+  const businessName = business?.businessName || "CompleteLedger";
   const footerNote = business?.invoiceFooter || "Thank you for your business!";
 
   // Top teal accent strip
@@ -274,7 +274,7 @@ export function buildInvoicePdf(sale: Sale, business?: Business | null) {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   doc.setTextColor(148, 163, 184);
-  doc.text("Powered by ShopFlow", pageWidth / 2, footerY + 4.5, {
+  doc.text("Powered by CompleteLedger", pageWidth / 2, footerY + 4.5, {
     align: "center",
   });
 
@@ -294,7 +294,7 @@ export async function shareInvoicePdf(
   const blob = doc.output("blob");
   const fileName = `${sale.invoiceNumber}.pdf`;
   const file = new File([blob], fileName, { type: "application/pdf" });
-  const businessName = business?.businessName || "ShopFlow";
+  const businessName = business?.businessName || "CompleteLedger";
 
   if (
     typeof navigator !== "undefined" &&
@@ -322,7 +322,7 @@ export async function shareInvoicePdf(
 export function printInvoice(sale: Sale, business?: Business | null) {
   const totalUnits = sale.items.reduce((sum, i) => sum + i.quantity, 0);
   const hasDiscount = Number(sale.discount) > 0;
-  const businessName = business?.businessName || "ShopFlow";
+  const businessName = business?.businessName || "CompleteLedger";
   const footerNote = business?.invoiceFooter || "Thank you for your business!";
   const metaLinesHtml = getBusinessMetaLines(business)
     .map((line) => `<p>${escapeHtml(line)}</p>`)
@@ -481,7 +481,7 @@ export function printInvoice(sale: Sale, business?: Business | null) {
 
         <div class="footer">
           <strong>${escapeHtml(footerNote)}</strong>
-          <span>Powered by ShopFlow</span>
+          <span>Powered by CompleteLedger</span>
         </div>
       </body>
     </html>

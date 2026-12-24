@@ -16,7 +16,7 @@ export default function DashboardPage() {
     <div>
       <h1 className="text-2xl font-bold">Welcome, {user?.name}!</h1>
       <p className="mt-2 text-gray-500">
-        Welcome to your ShopFlow dashboard.
+        Welcome to your CompleteLedger dashboard.
       </p>
       <div className="mt-6">
         <ExpenseStats />

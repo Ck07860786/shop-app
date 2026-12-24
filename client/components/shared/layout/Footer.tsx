@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/shared/layout/BrandLogo";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+const year = 2026;
 
   return (
     <footer className="border-t border-slate-200 bg-slate-50">

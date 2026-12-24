@@ -1,24 +1,31 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/app/hooks/useAuth";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DashboardPageSkeleton } from "@/components/shared/dashboard/DashboardSkeletons";
 
-export default function AuthGuard({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function AuthGuard({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
+
+  const isSetupRoute = pathname === "/dashboard/setup";
+  const needsBusinessSetup = Boolean(user && !user.business && !isSetupRoute);
 
   useEffect(() => {
-    if (!loading && !user) {
+    if (loading) return;
+
+    if (!user) {
       router.replace("/signin");
+      return;
     }
-  }, [loading, user, router]);
+
+    if (needsBusinessSetup) {
+      router.replace("/dashboard/setup");
+    }
+  }, [loading, user, needsBusinessSetup, router]);
 
   if (loading) {
     return (
@@ -59,7 +66,7 @@ export default function AuthGuard({
     );
   }
 
-  if (!user) {
+  if (!user || needsBusinessSetup) {
     return null;
   }
 

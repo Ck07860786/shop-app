@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-    FileBarChart,
+  FileBarChart,
   LayoutDashboard,
   LogOut,
   Package,
@@ -12,9 +12,7 @@ import {
   ShoppingBag,
   ShoppingCart,
   UserRound,
-  Users,
-  Wallet,
-  ArrowLeftRight
+  ArrowLeftRight,
 } from "lucide-react";
 
 import {
@@ -63,9 +61,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 <ShoppingBag className="size-4" />
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-semibold">ShopFlow</span>
+                <span className="truncate font-semibold">
+                  {user?.business?.businessName || "ShopFlow"}
+                </span>
                 <span className="truncate text-xs text-muted-foreground">
-                  Inventory &amp; Sales
+                  {user?.business ? "ShopFlow" : "Inventory & Sales"}
                 </span>
               </div>
             </SidebarMenuButton>
@@ -83,7 +83,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               {storeNavItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton
-                    isActive={pathname === item.url}
+                    isActive={
+                      item.url === "/dashboard"
+                        ? pathname === "/dashboard"
+                        : pathname.startsWith(item.url)
+                    }
                     tooltip={item.title}
                     render={<Link href={item.url} />}
                   >
@@ -103,7 +107,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               {accountNavItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton
-                    isActive={pathname === item.url}
+                    isActive={
+                      item.url === "/dashboard"
+                        ? pathname === "/dashboard"
+                        : pathname.startsWith(item.url)
+                    }
                     tooltip={item.title}
                     render={<Link href={item.url} />}
                   >

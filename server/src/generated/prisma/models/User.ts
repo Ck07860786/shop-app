@@ -232,6 +232,7 @@ export type UserWhereInput = {
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  business?: Prisma.XOR<Prisma.BusinessNullableScalarRelationFilter, Prisma.BusinessWhereInput> | null
   cashbookEntries?: Prisma.CashbookEntryListRelationFilter
   products?: Prisma.ProductListRelationFilter
   sales?: Prisma.SaleListRelationFilter
@@ -245,6 +246,7 @@ export type UserOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  business?: Prisma.BusinessOrderByWithRelationInput
   cashbookEntries?: Prisma.CashbookEntryOrderByRelationAggregateInput
   products?: Prisma.ProductOrderByRelationAggregateInput
   sales?: Prisma.SaleOrderByRelationAggregateInput
@@ -261,6 +263,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  business?: Prisma.XOR<Prisma.BusinessNullableScalarRelationFilter, Prisma.BusinessWhereInput> | null
   cashbookEntries?: Prisma.CashbookEntryListRelationFilter
   products?: Prisma.ProductListRelationFilter
   sales?: Prisma.SaleListRelationFilter
@@ -301,6 +304,7 @@ export type UserCreateInput = {
   role?: $Enums.Role
   createdAt?: Date | string
   updatedAt?: Date | string
+  business?: Prisma.BusinessCreateNestedOneWithoutUserInput
   cashbookEntries?: Prisma.CashbookEntryCreateNestedManyWithoutCreatedByInput
   products?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   sales?: Prisma.SaleCreateNestedManyWithoutCreatedByInput
@@ -314,6 +318,7 @@ export type UserUncheckedCreateInput = {
   role?: $Enums.Role
   createdAt?: Date | string
   updatedAt?: Date | string
+  business?: Prisma.BusinessUncheckedCreateNestedOneWithoutUserInput
   cashbookEntries?: Prisma.CashbookEntryUncheckedCreateNestedManyWithoutCreatedByInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutCreatedByInput
@@ -326,6 +331,7 @@ export type UserUpdateInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  business?: Prisma.BusinessUpdateOneWithoutUserNestedInput
   cashbookEntries?: Prisma.CashbookEntryUpdateManyWithoutCreatedByNestedInput
   products?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   sales?: Prisma.SaleUpdateManyWithoutCreatedByNestedInput
@@ -339,6 +345,7 @@ export type UserUncheckedUpdateInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  business?: Prisma.BusinessUncheckedUpdateOneWithoutUserNestedInput
   cashbookEntries?: Prisma.CashbookEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -436,6 +443,20 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type UserCreateNestedOneWithoutBusinessInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBusinessInput, Prisma.UserUncheckedCreateWithoutBusinessInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBusinessInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutBusinessNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBusinessInput, Prisma.UserUncheckedCreateWithoutBusinessInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBusinessInput
+  upsert?: Prisma.UserUpsertWithoutBusinessInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBusinessInput, Prisma.UserUpdateWithoutBusinessInput>, Prisma.UserUncheckedUpdateWithoutBusinessInput>
+}
+
 export type UserCreateNestedOneWithoutCashbookEntriesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutCashbookEntriesInput, Prisma.UserUncheckedCreateWithoutCashbookEntriesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutCashbookEntriesInput
@@ -478,6 +499,72 @@ export type UserUpdateOneRequiredWithoutSalesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSalesInput, Prisma.UserUpdateWithoutSalesInput>, Prisma.UserUncheckedUpdateWithoutSalesInput>
 }
 
+export type UserCreateWithoutBusinessInput = {
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cashbookEntries?: Prisma.CashbookEntryCreateNestedManyWithoutCreatedByInput
+  products?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
+  sales?: Prisma.SaleCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutBusinessInput = {
+  id?: number
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cashbookEntries?: Prisma.CashbookEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
+  sales?: Prisma.SaleUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutBusinessInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBusinessInput, Prisma.UserUncheckedCreateWithoutBusinessInput>
+}
+
+export type UserUpsertWithoutBusinessInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBusinessInput, Prisma.UserUncheckedUpdateWithoutBusinessInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBusinessInput, Prisma.UserUncheckedCreateWithoutBusinessInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBusinessInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBusinessInput, Prisma.UserUncheckedUpdateWithoutBusinessInput>
+}
+
+export type UserUpdateWithoutBusinessInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cashbookEntries?: Prisma.CashbookEntryUpdateManyWithoutCreatedByNestedInput
+  products?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
+  sales?: Prisma.SaleUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBusinessInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cashbookEntries?: Prisma.CashbookEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
+  sales?: Prisma.SaleUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
 export type UserCreateWithoutCashbookEntriesInput = {
   name: string
   email: string
@@ -485,6 +572,7 @@ export type UserCreateWithoutCashbookEntriesInput = {
   role?: $Enums.Role
   createdAt?: Date | string
   updatedAt?: Date | string
+  business?: Prisma.BusinessCreateNestedOneWithoutUserInput
   products?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
   sales?: Prisma.SaleCreateNestedManyWithoutCreatedByInput
 }
@@ -497,6 +585,7 @@ export type UserUncheckedCreateWithoutCashbookEntriesInput = {
   role?: $Enums.Role
   createdAt?: Date | string
   updatedAt?: Date | string
+  business?: Prisma.BusinessUncheckedCreateNestedOneWithoutUserInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutCreatedByInput
 }
@@ -524,6 +613,7 @@ export type UserUpdateWithoutCashbookEntriesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  business?: Prisma.BusinessUpdateOneWithoutUserNestedInput
   products?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
   sales?: Prisma.SaleUpdateManyWithoutCreatedByNestedInput
 }
@@ -536,6 +626,7 @@ export type UserUncheckedUpdateWithoutCashbookEntriesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  business?: Prisma.BusinessUncheckedUpdateOneWithoutUserNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutCreatedByNestedInput
 }
@@ -547,6 +638,7 @@ export type UserCreateWithoutProductsInput = {
   role?: $Enums.Role
   createdAt?: Date | string
   updatedAt?: Date | string
+  business?: Prisma.BusinessCreateNestedOneWithoutUserInput
   cashbookEntries?: Prisma.CashbookEntryCreateNestedManyWithoutCreatedByInput
   sales?: Prisma.SaleCreateNestedManyWithoutCreatedByInput
 }
@@ -559,6 +651,7 @@ export type UserUncheckedCreateWithoutProductsInput = {
   role?: $Enums.Role
   createdAt?: Date | string
   updatedAt?: Date | string
+  business?: Prisma.BusinessUncheckedCreateNestedOneWithoutUserInput
   cashbookEntries?: Prisma.CashbookEntryUncheckedCreateNestedManyWithoutCreatedByInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutCreatedByInput
 }
@@ -586,6 +679,7 @@ export type UserUpdateWithoutProductsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  business?: Prisma.BusinessUpdateOneWithoutUserNestedInput
   cashbookEntries?: Prisma.CashbookEntryUpdateManyWithoutCreatedByNestedInput
   sales?: Prisma.SaleUpdateManyWithoutCreatedByNestedInput
 }
@@ -598,6 +692,7 @@ export type UserUncheckedUpdateWithoutProductsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  business?: Prisma.BusinessUncheckedUpdateOneWithoutUserNestedInput
   cashbookEntries?: Prisma.CashbookEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutCreatedByNestedInput
 }
@@ -609,6 +704,7 @@ export type UserCreateWithoutSalesInput = {
   role?: $Enums.Role
   createdAt?: Date | string
   updatedAt?: Date | string
+  business?: Prisma.BusinessCreateNestedOneWithoutUserInput
   cashbookEntries?: Prisma.CashbookEntryCreateNestedManyWithoutCreatedByInput
   products?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
 }
@@ -621,6 +717,7 @@ export type UserUncheckedCreateWithoutSalesInput = {
   role?: $Enums.Role
   createdAt?: Date | string
   updatedAt?: Date | string
+  business?: Prisma.BusinessUncheckedCreateNestedOneWithoutUserInput
   cashbookEntries?: Prisma.CashbookEntryUncheckedCreateNestedManyWithoutCreatedByInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
 }
@@ -648,6 +745,7 @@ export type UserUpdateWithoutSalesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  business?: Prisma.BusinessUpdateOneWithoutUserNestedInput
   cashbookEntries?: Prisma.CashbookEntryUpdateManyWithoutCreatedByNestedInput
   products?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
 }
@@ -660,6 +758,7 @@ export type UserUncheckedUpdateWithoutSalesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  business?: Prisma.BusinessUncheckedUpdateOneWithoutUserNestedInput
   cashbookEntries?: Prisma.CashbookEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
 }
@@ -721,6 +820,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   role?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  business?: boolean | Prisma.User$businessArgs<ExtArgs>
   cashbookEntries?: boolean | Prisma.User$cashbookEntriesArgs<ExtArgs>
   products?: boolean | Prisma.User$productsArgs<ExtArgs>
   sales?: boolean | Prisma.User$salesArgs<ExtArgs>
@@ -759,6 +859,7 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  business?: boolean | Prisma.User$businessArgs<ExtArgs>
   cashbookEntries?: boolean | Prisma.User$cashbookEntriesArgs<ExtArgs>
   products?: boolean | Prisma.User$productsArgs<ExtArgs>
   sales?: boolean | Prisma.User$salesArgs<ExtArgs>
@@ -770,6 +871,7 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    business: Prisma.$BusinessPayload<ExtArgs> | null
     cashbookEntries: Prisma.$CashbookEntryPayload<ExtArgs>[]
     products: Prisma.$ProductPayload<ExtArgs>[]
     sales: Prisma.$SalePayload<ExtArgs>[]
@@ -1176,6 +1278,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  business<T extends Prisma.User$businessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$businessArgs<ExtArgs>>): Prisma.Prisma__BusinessClient<runtime.Types.Result.GetResult<Prisma.$BusinessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   cashbookEntries<T extends Prisma.User$cashbookEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cashbookEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CashbookEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   products<T extends Prisma.User$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sales<T extends Prisma.User$salesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$salesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1605,6 +1708,25 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.business
+ */
+export type User$businessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Business
+   */
+  select?: Prisma.BusinessSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Business
+   */
+  omit?: Prisma.BusinessOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BusinessInclude<ExtArgs> | null
+  where?: Prisma.BusinessWhereInput
 }
 
 /**

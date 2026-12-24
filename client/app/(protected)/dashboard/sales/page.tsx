@@ -220,8 +220,8 @@ export default function SalesPage() {
         sales={sales}
         loading={loading}
         onView={handleViewSale}
-        onPrint={(sale) => printInvoice(sale, user?.name)}
-        onDownloadPdf={(sale) => downloadInvoicePdf(sale, user?.name)}
+        onPrint={(sale) => printInvoice(sale, user?.business)}
+        onDownloadPdf={(sale) => downloadInvoicePdf(sale, user?.business)}
         onDelete={handleDeleteSale}
       />
       <CreateInvoiceDialog
@@ -235,7 +235,7 @@ export default function SalesPage() {
         open={detailsOpen}
         onOpenChange={setDetailsOpen}
         sale={viewSale}
-        shopName={user?.name}
+        business={user?.business}
       />
     </div>
   );

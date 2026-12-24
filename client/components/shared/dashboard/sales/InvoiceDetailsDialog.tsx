@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Download, Printer, Share2 } from "lucide-react";
 
+import type { Business } from "@/app/types/business.types";
 import type { Sale } from "@/app/types/sale.types";
 import {
   downloadInvoicePdf,
@@ -32,7 +33,7 @@ interface InvoiceDetailsDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   sale: Sale | null;
-  shopName?: string;
+  business?: Business | null;
 }
 
 const formatINR = (amount: string | number) => {
@@ -56,7 +57,7 @@ export default function InvoiceDetailsDialog({
   open,
   onOpenChange,
   sale,
-  shopName,
+  business,
 }: InvoiceDetailsDialogProps) {
   const [shareMessage, setShareMessage] = useState("");
   const [sharing, setSharing] = useState(false);
@@ -74,7 +75,7 @@ export default function InvoiceDetailsDialog({
     try {
       setSharing(true);
       setShareMessage("");
-      const result = await shareInvoicePdf(sale, shopName);
+      const result = await shareInvoicePdf(sale, business);
       if (result === "downloaded") {
         setShareMessage(
           "Direct file sharing isn't supported in this browser — PDF downloaded so you can attach & share it.",
@@ -100,6 +101,19 @@ export default function InvoiceDetailsDialog({
         </DialogHeader>
 
         <div className="space-y-4">
+          {business && (
+            <div className="rounded-lg border bg-muted/30 px-4 py-3 text-xs text-muted-foreground">
+              <p className="text-sm font-semibold text-foreground">
+                {business.businessName}
+              </p>
+              <p>{business.address}</p>
+              <p>
+                Phone: {business.phone}
+                {business.email ? ` · ${business.email}` : ""}
+                {business.gstNumber ? ` · GSTIN: ${business.gstNumber}` : ""}
+              </p>
+            </div>
+          )}
           <div className="overflow-hidden rounded-lg border">
             <Table>
               <TableHeader className="bg-muted/50">
@@ -186,7 +200,7 @@ export default function InvoiceDetailsDialog({
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => printInvoice(sale, shopName)}
+              onClick={() => printInvoice(sale, business)}
             >
               <Printer className="mr-1.5 size-4" />
               Print
@@ -196,7 +210,7 @@ export default function InvoiceDetailsDialog({
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => downloadInvoicePdf(sale, shopName)}
+              onClick={() => downloadInvoicePdf(sale, business)}
             >
               <Download className="mr-1.5 size-4" />
               Download PDF

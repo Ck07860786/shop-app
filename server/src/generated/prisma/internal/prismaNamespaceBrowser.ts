@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  Business: 'Business',
   CashbookEntry: 'CashbookEntry',
   Product: 'Product',
   Sale: 'Sale',
@@ -85,6 +86,23 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const BusinessScalarFieldEnum = {
+  id: 'id',
+  businessName: 'businessName',
+  ownerName: 'ownerName',
+  phone: 'phone',
+  email: 'email',
+  address: 'address',
+  gstNumber: 'gstNumber',
+  invoiceFooter: 'invoiceFooter',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BusinessScalarFieldEnum = (typeof BusinessScalarFieldEnum)[keyof typeof BusinessScalarFieldEnum]
 
 
 export const CashbookEntryScalarFieldEnum = {

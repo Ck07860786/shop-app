@@ -7,12 +7,12 @@ import {
   type ReactNode,
 } from "react";
 import { getCurrentUser, logOutUser } from "../services/auth.service";
-import { AuthUser } from "../types/auth.types";
+import type { AuthUser } from "../types/auth.types";
 
 interface AuthContextType {
   user: AuthUser | null;
   loading: boolean;
-  refreshUser: () => Promise<void>;
+  refreshUser: () => Promise<AuthUser>;
   logout: () => Promise<void>;
 }
 
@@ -26,6 +26,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const response = await getCurrentUser();
       setUser(response.data.user);
+      return response.data.user;
     } catch (error) {
       setUser(null);
       throw error;
@@ -40,7 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (mounted) {
           setUser(response.data.user);
         }
-      } catch (error) {
+      } catch {
         if (mounted) {
           setUser(null);
         }

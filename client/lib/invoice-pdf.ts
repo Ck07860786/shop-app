@@ -1,5 +1,6 @@
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
+import type { Business } from "@/app/types/business.types";
 import type { Sale } from "@/app/types/sale.types";
 
 const formatPdfMoney = (amount: string | number) => {
@@ -35,7 +36,22 @@ const escapeHtml = (value: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
-export function buildInvoicePdf(sale: Sale, shopName?: string) {
+const getBusinessMetaLines = (business?: Business | null) => {
+  if (!business) return ["Retail & Inventory Management"];
+
+  const lines: string[] = [];
+  if (business.address) lines.push(business.address);
+
+  const contactParts: string[] = [];
+  if (business.phone) contactParts.push(`Phone: ${business.phone}`);
+  if (business.email) contactParts.push(`Email: ${business.email}`);
+  if (contactParts.length > 0) lines.push(contactParts.join(" | "));
+
+  if (business.gstNumber) lines.push(`GSTIN: ${business.gstNumber}`);
+  return lines;
+};
+
+export function buildInvoicePdf(sale: Sale, business?: Business | null) {
   const doc = new jsPDF({
     orientation: "portrait",
     unit: "mm",
@@ -46,62 +62,68 @@ export function buildInvoicePdf(sale: Sale, shopName?: string) {
   const pageHeight = doc.internal.pageSize.getHeight();
   const margin = 14;
   const contentWidth = pageWidth - margin * 2;
+  const businessName = business?.businessName || "ShopFlow";
+  const footerNote = business?.invoiceFooter || "Thank you for your business!";
 
   // Top teal accent strip
   doc.setFillColor(13, 148, 136); // #0d9488
   doc.rect(0, 0, pageWidth, 4, "F");
 
-  // Brand / Shop Header
+  // Business Header (Left)
   doc.setTextColor(15, 23, 42);
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(20);
-  doc.text("ShopFlow", margin, 20);
+  doc.setFontSize(18);
+  doc.text(businessName, margin, 18);
 
+  const metaLines = getBusinessMetaLines(business);
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(9.5);
+  doc.setFontSize(9);
   doc.setTextColor(100, 116, 139);
-  doc.text(
-    shopName ? `${shopName} · Retail & Inventory` : "Retail & Inventory Management",
-    margin,
-    26,
-  );
+
+  let leftY = 23.5;
+  for (const line of metaLines) {
+    const wrapped = doc.splitTextToSize(line, contentWidth * 0.58) as string[];
+    doc.text(wrapped, margin, leftY);
+    leftY += wrapped.length * 4.5;
+  }
 
   // Invoice Title & Meta (Right)
   doc.setTextColor(13, 148, 136);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
-  doc.text("INVOICE", pageWidth - margin, 20, { align: "right" });
+  doc.text("INVOICE", pageWidth - margin, 18, { align: "right" });
 
   doc.setTextColor(51, 65, 85);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9.5);
-  doc.text(`Invoice No: ${sale.invoiceNumber}`, pageWidth - margin, 26, {
+  doc.text(`Invoice No: ${sale.invoiceNumber}`, pageWidth - margin, 24, {
     align: "right",
   });
-  doc.text(`Date: ${formatInvoiceDate(sale.saleDate)}`, pageWidth - margin, 31, {
+  doc.text(`Date: ${formatInvoiceDate(sale.saleDate)}`, pageWidth - margin, 29, {
     align: "right",
   });
 
-  // Divider
+  const dividerY = Math.max(leftY + 2, 36);
   doc.setDrawColor(226, 232, 240);
   doc.setLineWidth(0.3);
-  doc.line(margin, 37, pageWidth - margin, 37);
+  doc.line(margin, dividerY, pageWidth - margin, dividerY);
 
   // Bill To & Payment Box
+  const infoBoxY = dividerY + 5;
   doc.setFillColor(248, 250, 252);
   doc.setDrawColor(226, 232, 240);
-  doc.roundedRect(margin, 42, contentWidth, 24, 2, 2, "FD");
+  doc.roundedRect(margin, infoBoxY, contentWidth, 24, 2, 2, "FD");
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8.5);
   doc.setTextColor(100, 116, 139);
-  doc.text("BILLED TO", margin + 4, 48.5);
-  doc.text("PAYMENT DETAILS", pageWidth / 2 + 6, 48.5);
+  doc.text("BILLED TO", margin + 4, infoBoxY + 6.5);
+  doc.text("PAYMENT DETAILS", pageWidth / 2 + 6, infoBoxY + 6.5);
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
   doc.setTextColor(15, 23, 42);
-  doc.text(sale.customerName, margin + 4, 55);
+  doc.text(sale.customerName, margin + 4, infoBoxY + 13);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9.5);
@@ -109,22 +131,23 @@ export function buildInvoicePdf(sale: Sale, shopName?: string) {
   doc.text(
     sale.customerPhone ? `Phone: ${sale.customerPhone}` : "Walk-in / Direct Sale",
     margin + 4,
-    61,
+    infoBoxY + 19,
   );
 
-  doc.text(`Method: ${sale.paymentMode}`, pageWidth / 2 + 6, 55);
+  doc.text(`Method: ${sale.paymentMode}`, pageWidth / 2 + 6, infoBoxY + 13);
   const totalUnits = sale.items.reduce((sum, i) => sum + i.quantity, 0);
   doc.text(
     `Items: ${sale.items.length} (${totalUnits} units) · Status: Paid`,
     pageWidth / 2 + 6,
-    61,
+    infoBoxY + 19,
   );
 
   // Line Items Table
-  let tableFinalY = 74;
+  const tableStartY = infoBoxY + 30;
+  let tableFinalY = tableStartY + 10;
 
   autoTable(doc, {
-    startY: 72,
+    startY: tableStartY,
     margin: { left: margin, right: margin },
     head: [["#", "Item Description", "Qty", "Unit Price", "Amount"]],
     body: sale.items.map((item, idx) => [
@@ -170,14 +193,13 @@ export function buildInvoicePdf(sale: Sale, shopName?: string) {
     ((doc as unknown as { lastAutoTable?: { finalY?: number } }).lastAutoTable
       ?.finalY ?? tableFinalY) + 8;
 
-  // Check page space for totals block
   let y = summaryStartY;
   if (y + 42 > pageHeight - 20) {
     doc.addPage();
     y = 20;
   }
 
-  // Totals Summary Box (Right-aligned)
+  // Totals Summary Box
   const boxWidth = 82;
   const boxX = pageWidth - margin - boxWidth;
   const hasDiscount = Number(sale.discount) > 0;
@@ -220,7 +242,6 @@ export function buildInvoicePdf(sale: Sale, shopName?: string) {
     align: "right",
   });
 
-  // Notes (Left side alongside summary or below)
   if (sale.notes) {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(9);
@@ -230,7 +251,10 @@ export function buildInvoicePdf(sale: Sale, shopName?: string) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.setTextColor(100, 116, 139);
-    const noteLines = doc.splitTextToSize(sale.notes, contentWidth - boxWidth - 10);
+    const noteLines = doc.splitTextToSize(
+      sale.notes,
+      contentWidth - boxWidth - 10,
+    ) as string[];
     doc.text(noteLines, margin, y + 12);
   }
 
@@ -242,33 +266,35 @@ export function buildInvoicePdf(sale: Sale, shopName?: string) {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9.5);
   doc.setTextColor(15, 23, 42);
-  doc.text("Thank you for your business!", pageWidth / 2, footerY, {
+  const footerLines = doc.splitTextToSize(footerNote, contentWidth) as string[];
+  doc.text(footerLines[0] ?? "Thank you for your business!", pageWidth / 2, footerY, {
     align: "center",
   });
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   doc.setTextColor(148, 163, 184);
-  doc.text("Generated by ShopFlow", pageWidth / 2, footerY + 4.5, {
+  doc.text("Powered by ShopFlow", pageWidth / 2, footerY + 4.5, {
     align: "center",
   });
 
   return doc;
 }
 
-export function downloadInvoicePdf(sale: Sale, shopName?: string) {
-  const doc = buildInvoicePdf(sale, shopName);
+export function downloadInvoicePdf(sale: Sale, business?: Business | null) {
+  const doc = buildInvoicePdf(sale, business);
   doc.save(`${sale.invoiceNumber}.pdf`);
 }
 
 export async function shareInvoicePdf(
   sale: Sale,
-  shopName?: string,
+  business?: Business | null,
 ): Promise<"shared" | "downloaded" | "cancelled"> {
-  const doc = buildInvoicePdf(sale, shopName);
+  const doc = buildInvoicePdf(sale, business);
   const blob = doc.output("blob");
   const fileName = `${sale.invoiceNumber}.pdf`;
   const file = new File([blob], fileName, { type: "application/pdf" });
+  const businessName = business?.businessName || "ShopFlow";
 
   if (
     typeof navigator !== "undefined" &&
@@ -278,7 +304,7 @@ export async function shareInvoicePdf(
     try {
       await navigator.share({
         title: `Invoice ${sale.invoiceNumber}`,
-        text: `Invoice ${sale.invoiceNumber} from ${shopName || "ShopFlow"} - Total ${formatPrintMoney(sale.totalAmount)}`,
+        text: `Invoice ${sale.invoiceNumber} from ${businessName} - Total ${formatPrintMoney(sale.totalAmount)}`,
         files: [file],
       });
       return "shared";
@@ -286,7 +312,6 @@ export async function shareInvoicePdf(
       if (err instanceof Error && err.name === "AbortError") {
         return "cancelled";
       }
-      // Fall through to direct download if OS share failed
     }
   }
 
@@ -294,9 +319,14 @@ export async function shareInvoicePdf(
   return "downloaded";
 }
 
-export function printInvoice(sale: Sale, shopName?: string) {
+export function printInvoice(sale: Sale, business?: Business | null) {
   const totalUnits = sale.items.reduce((sum, i) => sum + i.quantity, 0);
   const hasDiscount = Number(sale.discount) > 0;
+  const businessName = business?.businessName || "ShopFlow";
+  const footerNote = business?.invoiceFooter || "Thank you for your business!";
+  const metaLinesHtml = getBusinessMetaLines(business)
+    .map((line) => `<p>${escapeHtml(line)}</p>`)
+    .join("");
 
   const rowsHtml = sale.items
     .map(
@@ -329,10 +359,10 @@ export function printInvoice(sale: Sale, shopName?: string) {
             line-height: 1.5;
           }
           .accent-bar { height: 4px; background: #0d9488; margin-bottom: 20px; border-radius: 2px; }
-          .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; }
-          .brand h1 { margin: 0; font-size: 24px; color: #0f172a; }
+          .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; }
+          .brand h1 { margin: 0; font-size: 22px; color: #0f172a; }
           .brand p { margin: 2px 0 0; font-size: 12px; color: #64748b; }
-          .meta { text-align: right; }
+          .meta { text-align: right; white-space: nowrap; }
           .meta h2 { margin: 0; font-size: 20px; color: #0d9488; letter-spacing: 0.5px; }
           .meta p { margin: 2px 0 0; font-size: 12px; color: #334155; }
           .info-grid {
@@ -387,8 +417,8 @@ export function printInvoice(sale: Sale, shopName?: string) {
         <div class="accent-bar"></div>
         <div class="header">
           <div class="brand">
-            <h1>ShopFlow</h1>
-            <p>${escapeHtml(shopName ? `${shopName} · Retail & Inventory` : "Retail & Inventory Management")}</p>
+            <h1>${escapeHtml(businessName)}</h1>
+            ${metaLinesHtml}
           </div>
           <div class="meta">
             <h2>INVOICE</h2>
@@ -450,8 +480,8 @@ export function printInvoice(sale: Sale, shopName?: string) {
         </div>
 
         <div class="footer">
-          <strong>Thank you for your business!</strong>
-          <span>Generated by ShopFlow</span>
+          <strong>${escapeHtml(footerNote)}</strong>
+          <span>Powered by ShopFlow</span>
         </div>
       </body>
     </html>

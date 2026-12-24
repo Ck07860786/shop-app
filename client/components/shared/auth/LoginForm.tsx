@@ -33,8 +33,8 @@ const onSubmit = async (values:LoginValues)=>{
     try {
         setServerError('')
         await loginUser(values);
-        await refreshUser()
-        router.replace('/dashboard')
+        const loggedInUser = await refreshUser();
+        router.replace(loggedInUser.business ? '/dashboard' : '/dashboard/setup');
     } catch (error:unknown) {
         setServerError(
             error instanceof Error

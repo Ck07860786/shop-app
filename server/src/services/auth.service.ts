@@ -2,6 +2,7 @@ import bcrypt from "bcrypt";
 import type { RegisterInput, LoginInput } from "../validators/auth.validator";
 import { prisma } from "../config/db";
 import jwt from "jsonwebtoken";
+import { BUSINESS_PUBLIC_SELECT } from "./business.service";
 
 export const registerUser = async (data: RegisterInput) => {
   const alreadyExist = await prisma.user.findUnique({
@@ -38,6 +39,11 @@ export const loginUser = async (data: LoginInput) => {
   const user = await prisma.user.findUnique({
     where: {
       email: data.email,
+    },
+    include: {
+      business: {
+        select: BUSINESS_PUBLIC_SELECT,
+      },
     },
   });
 
@@ -76,6 +82,7 @@ export const loginUser = async (data: LoginInput) => {
       name: user.name,
       email: user.email,
       role: user.role,
+      business: user.business,
     },
     token,
   };

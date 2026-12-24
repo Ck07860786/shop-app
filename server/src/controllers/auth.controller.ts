@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { registerSchema, loginSchema } from "../validators/auth.validator";
 import { registerUser, loginUser } from "../services/auth.service";
+import { BUSINESS_PUBLIC_SELECT } from "../services/business.service";
 import { prisma } from "../config/db";
 
 export const register = async (req: Request, res: Response) => {
@@ -90,6 +91,9 @@ export const getMe = async (req: Request, res: Response) => {
         name: true,
         email: true,
         role: true,
+        business: {
+          select: BUSINESS_PUBLIC_SELECT,
+        },
       },
     });
 

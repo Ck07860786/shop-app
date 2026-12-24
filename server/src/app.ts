@@ -5,6 +5,7 @@ import authRoutes from '../src/routes/auth.routes'
 import cashbookRoutes from "./routes/cashbook.routes";
 import productRoutes from "./routes/product.routes"
 import saleRoutes from "./routes/sale.routes";
+import businessRoutes from "./routes/business.routes";
 
 
 const app = express()
@@ -34,6 +35,9 @@ app.use("/api/inventory",productRoutes)
 
 //sales routes
 app.use("/api/sales", saleRoutes);
+
+//business routes
+app.use("/api/business", businessRoutes);
 
 
 export default app;

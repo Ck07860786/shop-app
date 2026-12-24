@@ -1,5 +1,6 @@
 import express from "express";
 import { protect } from "../middlewares/auth.middleware";
+import { requireBusiness } from "../middlewares/business.middleware";
 import {
   createSaleController,
   deleteSaleController,
@@ -8,10 +9,10 @@ import {
 
 const router = express.Router();
 
-router.use(protect);
+router.use(protect, requireBusiness);
 
-router.post("/",protect, createSaleController);
-router.get("/",protect, getSalesController);
-router.delete("/:id",protect, deleteSaleController);
+router.post("/", createSaleController);
+router.get("/", getSalesController);
+router.delete("/:id", deleteSaleController);
 
 export default router;
